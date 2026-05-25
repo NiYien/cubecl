@@ -117,6 +117,9 @@ pub fn type_definitions<D: Dialect>(f: &mut std::fmt::Formatter<'_>) -> std::fmt
 }
 
 /// Define a minimal version of C++'s `std::array` so we can match Rust semantics on arrays.
+/// Named `cubecl_array` rather than `array` to avoid name-lookup ambiguity on Apple Metal,
+/// whose standard library exposes `metal::array` via implicit `using namespace metal;` so
+/// an unqualified `array<T,N>` collides with the polyfill at the call site.
 pub fn define_array_polyfill(
     f: &mut core::fmt::Formatter<'_>,
     function_class: &str,
@@ -125,7 +128,7 @@ pub fn define_array_polyfill(
         f,
         "
 template <typename T, size_t N>
-struct array {{
+struct cubecl_array {{
     T data[N];
     {function_class} T& operator[](size_t i) {{ return data[i]; }}
     {function_class} const T& operator[](size_t i) const {{ return data[i]; }}

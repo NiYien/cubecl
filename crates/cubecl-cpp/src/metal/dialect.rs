@@ -316,7 +316,7 @@ struct alignas({alignment}) {item} {{"
                 f.write_str("*")
             }
             Item::Array(inner, size) => {
-                write!(f, "array<{inner}, {size}>")
+                write!(f, "cubecl_array<{inner}, {size}>")
             }
             Item::DynamicArray(inner) => {
                 write!(f, "{inner}*")
